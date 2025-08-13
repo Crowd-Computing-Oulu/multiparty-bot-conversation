@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dental Health Discussion Forum</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+                line-height: 1.6;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background: rgba(255, 255, 255, 0.95);
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                overflow: hidden;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+                color: white;
+                padding: 40px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .header::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, 0.1) 0%,
+                    transparent 70%
+                );
+                animation: shimmer 15s linear infinite;
+            }
+
+            @keyframes shimmer {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+                position: relative;
+                z-index: 1;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            .header .subtitle {
+                font-size: 1.1em;
+                opacity: 0.95;
+                position: relative;
+                z-index: 1;
+            }
+
+            .file-input-section {
+                padding: 30px;
+                background: #f8f9fa;
+                border-bottom: 2px solid #e9ecef;
+            }
+
+            .file-input-wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .file-input-label {
+                display: inline-block;
+                padding: 12px 30px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border-radius: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: 500;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+            .file-input-label:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            }
+
+            #fileInput {
+                display: none;
+            }
+
+            .file-name {
+                color: #6c757d;
+                font-style: italic;
+            }
+
+            .stats-section {
+                padding: 30px;
+                background: #ffffff;
+                display: none;
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+
+            .stat-card {
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                padding: 20px;
+                border-radius: 15px;
+                text-align: center;
+                transition: transform 0.3s ease;
+            }
+
+            .stat-card:hover {
+                transform: translateY(-3px);
+            }
+
+            .stat-number {
+                font-size: 2em;
+                font-weight: bold;
+                color: #5e72e4;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .stat-label {
+                color: #6c757d;
+                font-size: 0.9em;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .participation-chart {
+                background: white;
+                padding: 20px;
+                border-radius: 15px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .participation-bar {
+                margin: 10px 0;
+            }
+
+            .participation-label {
+                font-size: 0.9em;
+                color: #495057;
+                margin-bottom: 5px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .bar-container {
+                background: #e9ecef;
+                height: 30px;
+                border-radius: 15px;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .bar-fill {
+                height: 100%;
+                border-radius: 15px;
+                transition: width 0.8s ease;
+                display: flex;
+                align-items: center;
+                padding-left: 10px;
+                color: white;
+                font-size: 0.85em;
+                font-weight: 500;
+            }
+
+            .original-post {
+                padding: 30px;
+                background: #f8f9fa;
+                border-left: 5px solid #5e72e4;
+                margin: 20px;
+                border-radius: 10px;
+                display: none;
+            }
+
+            .original-post h2 {
+                color: #5e72e4;
+                margin-bottom: 15px;
+                font-size: 1.5em;
+            }
+
+            .original-post-content {
+                white-space: pre-wrap;
+                color: #495057;
+                line-height: 1.8;
+            }
+
+            .conversation-section {
+                padding: 20px;
+                display: none;
+            }
+
+            .message {
+                margin: 20px 0;
+                padding: 20px;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                animation: slideIn 0.5s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .message:hover {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+                transform: translateY(-2px);
+            }
+
+            .message::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 4px;
+                height: 100%;
+                background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            }
+
+            .message.misinfo::before {
+                background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%);
+            }
+
+            .message.supportive::before {
+                background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            }
+
+            .message.refutational::before {
+                background: linear-gradient(180deg, #fa709a 0%, #fee140 100%);
+            }
+
+            .message.participant::before {
+                background: linear-gradient(180deg, #30cfd0 0%, #330867 100%);
+            }
+
+            .message-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #e9ecef;
+            }
+
+            .bot-name {
+                font-weight: 600;
+                font-size: 1.1em;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .bot-badge {
+                display: inline-block;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 0.75em;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .badge-misinfo {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white;
+            }
+
+            .badge-supportive {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                color: white;
+            }
+
+            .badge-refutational {
+                background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+                color: white;
+            }
+
+            .badge-participant {
+                background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+                color: white;
+            }
+
+            .turn-number {
+                color: #6c757d;
+                font-size: 0.9em;
+            }
+
+            .message-content {
+                color: #212529;
+                line-height: 1.8;
+                font-size: 1.05em;
+            }
+
+            .topics-section {
+                padding: 20px;
+                background: #f8f9fa;
+                margin: 20px;
+                border-radius: 15px;
+                display: none;
+            }
+
+            .topics-section h3 {
+                color: #5e72e4;
+                margin-bottom: 15px;
+            }
+
+            .topic-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .topic-tag {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-size: 0.9em;
+                box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+                animation: fadeIn 0.5s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            .loading {
+                text-align: center;
+                padding: 40px;
+                color: #6c757d;
+                display: none;
+            }
+
+            .loading-spinner {
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #5e72e4;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 20px;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .header h1 {
+                    font-size: 1.8em;
+                }
+
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .message {
+                    margin: 15px 0;
+                    padding: 15px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🦷 Dental Health Discussion Forum</h1>
+                <div class="subtitle">AI-Powered Conversation Analysis</div>
+            </div>
+
+            <div class="file-input-section">
+                <div class="file-input-wrapper">
+                    <label for="fileInput" class="file-input-label">
+                        📁 Load Conversation JSON
+                    </label>
+                    <input type="file" id="fileInput" accept=".json" />
+                    <div class="file-name" id="fileName">No file selected</div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <div>Processing conversation data...</div>
+            </div>
+
+            <div class="stats-section" id="statsSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalTurns">0</span>
+                        <span class="stat-label">Total Exchanges</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="questionsAsked">0</span>
+                        <span class="stat-label">Questions Asked</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="mythsPresented">0</span>
+                        <span class="stat-label">Myths Presented</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="correctionsMade">0</span>
+                        <span class="stat-label">Corrections Made</span>
+                    </div>
+                </div>
+
+                <div class="participation-chart">
+                    <h3>Bot Participation</h3>
+                    <div id="participationBars"></div>
+                </div>
+            </div>
+
+            <div class="topics-section" id="topicsSection">
+                <h3>Topics Discussed</h3>
+                <div class="topic-tags" id="topicTags"></div>
+            </div>
+
+            <div class="original-post" id="originalPost">
+                <h2>Original Post</h2>
+                <div
+                    class="original-post-content"
+                    id="originalPostContent"
+                ></div>
+            </div>
+
+            <div class="conversation-section" id="conversationSection"></div>
+        </div>
+
+        <script>
+            const botColors = {
+                misinfo_bot: "#f5576c",
+                supportive_bot: "#4facfe",
+                refutational_bot: "#fa709a",
+                participant_bot: "#30cfd0",
+            };
+
+            const botLabels = {
+                misinfo_bot: "Concerned Parent",
+                supportive_bot: "Dental Hygienist",
+                refutational_bot: "Fact Checker",
+                participant_bot: "Curious User",
+            };
+
+            document
+                .getElementById("fileInput")
+                .addEventListener("change", handleFileSelect);
+
+            function handleFileSelect(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                document.getElementById("fileName").textContent = file.name;
+                document.getElementById("loading").style.display = "block";
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        setTimeout(() => {
+                            displayConversation(data);
+                            document.getElementById("loading").style.display =
+                                "none";
+                        }, 500);
+                    } catch (error) {
+                        alert("Error parsing JSON file: " + error.message);
+                        document.getElementById("loading").style.display =
+                            "none";
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function displayConversation(data) {
+                // Display stats
+                const summary = data.summary || {};
+                document.getElementById("statsSection").style.display = "block";
+                document.getElementById("totalTurns").textContent =
+                    summary.total_turns || 0;
+                document.getElementById("questionsAsked").textContent =
+                    summary.questions_asked || 0;
+                document.getElementById("mythsPresented").textContent =
+                    summary.myths_presented
+                        ? summary.myths_presented.length
+                        : 0;
+                document.getElementById("correctionsMade").textContent =
+                    summary.corrections_made
+                        ? summary.corrections_made.length
+                        : 0;
+
+                // Display participation bars
+                if (summary.bot_participation) {
+                    const participationDiv =
+                        document.getElementById("participationBars");
+                    participationDiv.innerHTML = "";
+
+                    const total = summary.total_turns || 1;
+                    for (const [bot, count] of Object.entries(
+                        summary.bot_participation
+                    )) {
+                        const percentage = ((count / total) * 100).toFixed(1);
+                        const barDiv = document.createElement("div");
+                        barDiv.className = "participation-bar";
+                        barDiv.innerHTML = `
+                        <div class="participation-label">
+                            <span>${botLabels[bot] || bot}</span>
+                            <span>${count} turns</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: ${percentage}%; background: linear-gradient(135deg, ${
+                            botColors[bot]
+                        } 0%, ${botColors[bot]}99 100%);">
+                                ${percentage}%
+                            </div>
+                        </div>
+                    `;
+                        participationDiv.appendChild(barDiv);
+                    }
+                }
+
+                // Display topics
+                if (
+                    summary.topics_discussed &&
+                    summary.topics_discussed.length > 0
+                ) {
+                    document.getElementById("topicsSection").style.display =
+                        "block";
+                    const topicsDiv = document.getElementById("topicTags");
+                    topicsDiv.innerHTML = "";
+
+                    // Convert Set to Array if needed
+                    const topics = Array.from(summary.topics_discussed);
+                    topics.forEach((topic, index) => {
+                        setTimeout(() => {
+                            const tag = document.createElement("div");
+                            tag.className = "topic-tag";
+                            tag.textContent =
+                                topic.charAt(0).toUpperCase() + topic.slice(1);
+                            topicsDiv.appendChild(tag);
+                        }, index * 100);
+                    });
+                }
+
+                // Display original post
+                if (data.original_post) {
+                    document.getElementById("originalPost").style.display =
+                        "block";
+                    document.getElementById("originalPostContent").textContent =
+                        data.original_post;
+                }
+
+                // Display conversation
+                const conversationDiv = document.getElementById(
+                    "conversationSection"
+                );
+                conversationDiv.innerHTML = "";
+                conversationDiv.style.display = "block";
+
+                if (data.conversation && data.conversation.length > 0) {
+                    data.conversation.forEach((message, index) => {
+                        setTimeout(() => {
+                            const messageDiv = createMessageElement(message);
+                            conversationDiv.appendChild(messageDiv);
+                        }, index * 150);
+                    });
+                }
+            }
+
+            function createMessageElement(message) {
+                const div = document.createElement("div");
+                const botType = message.bot.replace("_bot", "");
+                div.className = `message ${botType}`;
+
+                const botName =
+                    botLabels[message.bot] || message.bot_name || "Unknown";
+                const badgeClass = `badge-${botType}`;
+
+                div.innerHTML = `
+                <div class="message-header">
+                    <div class="bot-name">
+                        <span>${botName}</span>
+                        <span class="bot-badge ${badgeClass}">${botType}</span>
+                    </div>
+                    <div class="turn-number">Reply #${message.turn}</div>
+                </div>
+                <div class="message-content">${message.content}</div>
+            `;
+
+                return div;
+            }
+        </script>
+    </body>
+</html>
